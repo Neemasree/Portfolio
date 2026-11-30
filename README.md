@@ -1,11 +1,7 @@
 # Neema Sree K’s portfolio
 
-A static portfolio featuring PulseWatch, ClaimSync, and CivicTrack. The site uses HTML, CSS, and JavaScript with no build dependencies.
+Five static pages cover home, projects, about, skills, and contact. The Projects page includes source links, engineering details, and the original portfolio repository’s artwork. CivicTrack links to interface captures produced by its GitHub Actions tests.
 
-## Preview locally
+Run `python -m http.server 8000` in the repository root, then open http://localhost:8000. No build step is required.
 
-Run `python -m http.server 8000` from the repository root and open http://localhost:8000.
-
-Project descriptions and the PulseWatch benchmark draw on the linked project documentation. The downloadable résumé provides the education, internship, and achievements listed on the site.
-
-The 3D artwork responds to mouse movement on suitable devices and remains static when reduced motion is enabled. Navigation, contact links, and project disclosures work without JavaScript.
+The home artwork responds to mouse movement on suitable devices and stays still for visitors who prefer reduced motion. The five pages, gallery, and résumé work without JavaScript.
