@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Project work, GitHub repositories, and gallery.">
-  <meta name="theme-color" content="#10141c">
+  <meta name="theme-color" content="#f5f7fb">
   <title>Projects | Neema Sree K</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
   
 </head>
 <body>
@@ -27,15 +27,16 @@
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <header class="shell page-head"><h1>Projects</h1><p>Engineering notes, source code, and artwork from my GitHub repositories.</p></header>
+    <header class="shell page-head"><h1>Selected work<span>.</span></h1><p>Three projects in monitoring, claims operations, and civic technology. Explore the engineering decisions and browse the original portfolio artwork.</p></header>
     <section class="shell content-section" id="featured" aria-labelledby="featured-title">
       <h2 id="featured-title">Featured projects</h2>
       <div class="case-grid">
-          <article class="case">
+          <article class="case spotlight">
             <p class="eyebrow">Reliability engineering</p>
             <h3 id="pulsewatch">PulseWatch</h3>
             <p>An uptime monitoring platform with adaptive polling, latency anomaly detection, and incident tracking.</p>
             <p class="tech">React · Node.js · PostgreSQL · Redis</p>
+            <div class="benchmark"><strong>82%</strong><div><b>Fewer health checks</b><p>Local benchmark with six healthy monitors</p></div></div>
             <details><summary>Engineering details</summary><p>In a local benchmark with six healthy monitors, adaptive polling recorded 188 checks against 1,031 expected at a fixed 10-second interval.</p></details>
             <div class="link-row"><a href="https://github.com/Neemasree/PULSEWATCH">Source code<span class="sr-only"> for PulseWatch</span></a></div>
           </article>
@@ -58,10 +59,10 @@
       </div>
     </section>
     <section class="gallery-section" aria-labelledby="gallery-title"><div class="shell section-pad">
-      <div class="section-head"><div><h2 id="gallery-title">Project artwork</h2><p>Original images from my portfolio repository. Select an image to view it full size.</p></div><a href="https://github.com/Neemasree?tab=repositories">All GitHub repositories</a></div>
+      <div class="section-head"><div><h2 id="gallery-title">Project artwork</h2><p>Select an image to view the original.</p></div><a href="https://github.com/Neemasree?tab=repositories">All GitHub repositories</a></div>
       <div class="gallery-grid">
           <article class="gallery-card">
-            <a class="gallery-image" href="assets/monetra.png"><img src="assets/monetra.png" alt="Open Monetra tablet dashboard artwork" width="640" height="640" loading="lazy"></a>
+            <a class="gallery-image" href="assets/monetra.png"><img src="assets/monetra.png" alt="Open Monetra tablet dashboard artwork" width="640" height="640" loading="lazy" style="display:block;width:100%;height:auto;max-width:100%"></a>
             <div><p class="eyebrow">Personal finance</p><h3>Monetra</h3><a href="https://github.com/Neemasree/Emotional-expense-tracker">Source code<span class="sr-only"> for Monetra</span></a></div>
           </article>
           <article class="gallery-card">
