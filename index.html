@@ -4,8 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Neema Sree K’s full-stack engineering portfolio featuring PulseWatch, ClaimSync, and CivicTrack.">
-  <meta name="theme-color" content="#151715">
+  <meta name="theme-color" content="#100d17">
   <title>Neema Sree K — Full-stack portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -24,8 +27,8 @@
   <main id="main" tabindex="-1">
     <section id="hero" class="shell hero" aria-labelledby="intro-title">
       <div class="intro">
-        <p class="label">Neema Sree K / Full-stack development</p>
-        <h1 id="intro-title">Software for<br>work that <em>can’t wait.</em></h1>
+        <p class="label">Full-stack developer</p>
+        <h1 id="intro-title">Useful software.<br><em>Real stakes.</em></h1>
         <p class="lead">I’m a computer science and engineering student at Sri Eshwar College of Engineering building tools for incident response, claims triage, and public-benefit workflows.</p>
         <div class="actions">
           <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
@@ -33,10 +36,12 @@
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
+        <div class="grid-plane"></div>
         <div class="orbit-scene">
           <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
           <div class="core"></div>
         </div>
+        <canvas class="sculpture" width="640" height="640"></canvas>
       </div>
     </section>
     <section id="projects" class="work" aria-labelledby="work-title">
@@ -44,7 +49,15 @@
         <div class="section-head"><h2 id="work-title">Selected work</h2><a class="text-link" href="https://github.com/Neemasree?tab=repositories">All repositories <span aria-hidden="true">↗</span></a></div>
         <div class="project-grid">
         <article class="project pulse">
-          <div class="project-art" aria-hidden="true"><span>∿</span></div>
+          <div class="project-art pulse-art" aria-hidden="true">
+            <div class="visual-panel waveform">
+              <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+                <path d="M0 78H400 M0 39H400 M80 0V120 M160 0V120 M240 0V120 M320 0V120" class="graph-grid"/>
+                <path d="M0 76 L32 78 58 70 90 74 106 66 130 74 153 72 168 104 186 17 200 61 218 74 238 65 267 76 288 70 320 72 340 55 368 72 400 62" class="graph-line"/>
+                <circle cx="186" cy="17" r="5"/>
+              </svg>
+            </div>
+          </div>
           <div class="project-body">
             <p class="label">Reliability engineering</p>
             <h3>PulseWatch</h3>
@@ -55,7 +68,9 @@
           </div>
         </article>
         <article class="project claim">
-          <div class="project-art" aria-hidden="true"><span>≡</span></div>
+          <div class="project-art claim-art" aria-hidden="true">
+            <div class="visual-panel queue"><i></i><i></i><i></i></div>
+          </div>
           <div class="project-body">
             <p class="label">Insurance operations</p>
             <h3>ClaimSync</h3>
@@ -66,7 +81,9 @@
           </div>
         </article>
         <article class="project civic">
-          <div class="project-art" aria-hidden="true"><span>▦</span></div>
+          <div class="project-art civic-art" aria-hidden="true">
+            <div class="visual-panel flow"><i>✓</i><i>✓</i><i>→</i></div>
+          </div>
           <div class="project-body">
             <p class="label">Civic technology</p>
             <h3>CivicTrack</h3>
