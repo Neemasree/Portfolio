@@ -1,112 +1,112 @@
-// Initialize Lucide icons
-lucide.createIcons();
+const artwork = document.querySelector('.hero-art');
+const canvas = artwork?.querySelector('canvas');
+const context = canvas?.getContext('2d');
+const canTilt = window.matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
 
-// Navbar scroll effect
-const header = document.querySelector('header');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-});
+if (context) {
+  const turns = 96;
+  const sides = 12;
+  const fullTurn = Math.PI * 2;
+  const scale = canvas.width / 640;
 
-// Reveal on scroll
-const revealElements = document.querySelectorAll('[data-reveal]');
+  function center(t) {
+    const radius = 1.32 + 0.50 * Math.cos(3 * t);
+    return [radius * Math.cos(2 * t), radius * Math.sin(2 * t), 0.59 * Math.sin(3 * t)];
+  }
 
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const delay = entry.target.dataset.delay || 0;
-            setTimeout(() => {
-                entry.target.classList.add('revealed');
-            }, delay);
-            revealObserver.unobserve(entry.target);
-        }
+  function normalize([x, y, z]) {
+    const length = Math.hypot(x, y, z);
+    return [x / length, y / length, z / length];
+  }
+
+  const mesh = Array.from({ length: turns }, (_, index) => {
+    const t = index * fullTurn / turns;
+    const [x, y, z] = center(t);
+    const next = center(t + 0.001);
+    const [tx, ty, tz] = normalize([next[0] - x, next[1] - y, next[2] - z]);
+    const [nx, ny] = normalize([-ty, tx, 0]);
+    const binormal = [-tz * ny, tz * nx, tx * ny - ty * nx];
+    return Array.from({ length: sides }, (_, side) => {
+      const angle = side * fullTurn / sides;
+      const c = Math.cos(angle);
+      const s = Math.sin(angle);
+      const normal = [nx * c + binormal[0] * s, ny * c + binormal[1] * s, binormal[2] * s];
+      return { point: [x, y, z].map((value, axis) => value + normal[axis] * 0.26), normal };
     });
-}, {
-    threshold: 0.1
-});
+  });
 
-revealElements.forEach(el => {
-    revealObserver.observe(el);
-});
+  let pitch = -0.48;
+  let yaw = 0.33;
+  let frame = 0;
 
-// Scroll progress bar
-const scrollProgress = document.querySelector('.scroll-progress');
-window.addEventListener('scroll', () => {
-    const totalHeight = document.body.scrollHeight - window.innerHeight;
-    const progress = (window.pageYOffset / totalHeight) * 100;
-    scrollProgress.style.width = progress + '%';
-});
-
-// Typewriter effect
-const typewriterElement = document.getElementById('typewriter');
-const words = ['Neemasree', 'a Developer', 'a Problem Solver', 'a Creative Thinker'];
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function type() {
-    const currentWord = words[wordIndex];
-    if (isDeleting) {
-        typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
-        charIndex++;
+  function draw() {
+    frame = 0;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    function rotate([x, y, z]) {
+      const horizontal = x * cy + z * sy;
+      const depth = -x * sy + z * cy;
+      return [horizontal, y * cp - depth * sp, y * sp + depth * cp];
     }
 
-    if (!isDeleting && charIndex === currentWord.length) {
-        setTimeout(() => isDeleting = true, 2000);
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
+    const rings = mesh.map(ring => ring.map(vertex => {
+      const [x, y, z] = rotate(vertex.point);
+      const perspective = 114 * 6 / (6 - z);
+      return { x: 320 + x * perspective, y: 316 + y * perspective, z, normal: rotate(vertex.normal) };
+    }));
+
+    const faces = [];
+    rings.forEach((ring, i) => ring.forEach((point, side) => {
+      const nextRing = rings[(i + 1) % turns];
+      const nextSide = (side + 1) % sides;
+      const vertices = [point, ring[nextSide], nextRing[nextSide], nextRing[side]];
+      const depth = vertices.reduce((sum, vertex) => sum + vertex.z, 0) / 4;
+      const light = vertices.reduce((sum, vertex) => {
+        const [x, y, z] = vertex.normal;
+        return sum + Math.max(0, -0.44 * x - 0.49 * y + 0.75 * z);
+      }, 0) / 4;
+      faces.push({ vertices, depth, light, i });
+    }));
+
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    faces.sort((a, b) => a.depth - b.depth);
+    for (const { vertices, light, depth, i } of faces) {
+      const highlight = light ** 2 * 56;
+      const hue = 267 + 44 * Math.sin(i * fullTurn / turns) + 12 * depth;
+      const color = `hsl(${hue} 82% ${23 + highlight}%)`;
+      context.beginPath();
+      context.moveTo(vertices[0].x, vertices[0].y);
+      for (const vertex of vertices.slice(1)) context.lineTo(vertex.x, vertex.y);
+      context.closePath();
+      context.fillStyle = color;
+      context.fill();
+      context.lineWidth = 0.8;
+      context.strokeStyle = color;
+      context.stroke();
     }
+  }
 
-    const typeSpeed = isDeleting ? 50 : 150;
-    setTimeout(type, typeSpeed);
-}
+  function requestDraw() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
 
-type();
+  function reset() {
+    pitch = -0.48;
+    yaw = 0.33;
+    requestDraw();
+  }
 
-// Mobile menu toggle
-const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-const navLinks = document.querySelector('.nav-links');
-const menuIcon = mobileMenuBtn ? mobileMenuBtn.querySelector('i') : null;
-
-if (mobileMenuBtn && navLinks) {
-    mobileMenuBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        navLinks.classList.toggle('active');
-        
-        // Toggle icon between menu and x
-        if (menuIcon) {
-            const isOpened = navLinks.classList.contains('active');
-            menuIcon.setAttribute('data-lucide', isOpened ? 'x' : 'menu');
-            lucide.createIcons();
-        }
-    });
-
-    // Close menu when clicking a link
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            if (menuIcon) {
-                menuIcon.setAttribute('data-lucide', 'menu');
-                lucide.createIcons();
-            }
-        });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-            navLinks.classList.remove('active');
-            if (menuIcon) {
-                menuIcon.setAttribute('data-lucide', 'menu');
-                lucide.createIcons();
-            }
-        }
-    });
+  draw();
+  artwork.classList.add('ready');
+  artwork.addEventListener('pointermove', (event) => {
+    if (!canTilt.matches || event.pointerType !== 'mouse') return;
+    const bounds = artwork.getBoundingClientRect();
+    pitch = -0.48 + (0.5 - (event.clientY - bounds.top) / bounds.height) * 0.95;
+    yaw = 0.33 + ((event.clientX - bounds.left) / bounds.width - 0.5) * 1.2;
+    requestDraw();
+  });
+  artwork.addEventListener('pointerleave', reset);
+  artwork.addEventListener('pointercancel', reset);
+  canTilt.addEventListener('change', reset);
 }

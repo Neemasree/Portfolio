@@ -1,79 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Technical Skills | Neemasree</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Frontend, backend, and engineering tools.">
+  <meta name="theme-color" content="#10141c">
+  <title>Skills | Neema Sree K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
 </head>
-<body class="dark-theme">
-    <div class="background-blob blob-2"></div>
-    
-    <header id="header">
-        <nav class="container nav-glass">
-            <a href="index.html" class="logo">Neemasree<span>.</span></a>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="skills.html" class="active">Skills</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html" class="btn-primary">Connect</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main class="page-content">
-        <section class="section-spacing">
-            <div class="container">
-                <h1 class="section-title text-center text-gradient">Technical Arsenal</h1>
-                <p class="section-subtitle text-center">My expertise across various technologies and domains.</p>
-                
-                <div class="skills-container">
-                    <div class="skill-category" data-reveal="up">
-                        <h3>Languages</h3>
-                        <div class="skill-icons">
-                            <img src="https://skillicons.dev/icons?i=c,cpp,python,js,java" alt="Languages">
-                        </div>
-                        <p class="skill-desc">I use these for competitive programming, backend logic, and system-level applications.</p>
-                    </div>
-                    
-                    <div class="skill-category" data-reveal="up" data-delay="100">
-                        <h3>Web Frameworks</h3>
-                        <div class="skill-icons">
-                            <img src="https://skillicons.dev/icons?i=html,css,nodejs,express,react,spring,django" alt="Web Technologies">
-                        </div>
-                        <p class="skill-desc">Building modern, responsive, and scalable web solutions using modern stacks.</p>
-                    </div>
-                    
-                    <div class="skill-category" data-reveal="up" data-delay="200">
-                        <h3>Databases & Tools</h3>
-                        <div class="skill-icons">
-                            <img src="https://skillicons.dev/icons?i=mongodb,mysql,git,github,aws,vercel,postman" alt="Databases and Tools">
-                        </div>
-                        <p class="skill-desc">Managing data and automating workflows with industry-standard platforms.</p>
-                    </div>
-                    
-                    <div class="skill-category" data-reveal="up" data-delay="300">
-                        <h3>DevOps / CI-CD</h3>
-                        <div class="skill-icons">
-                            <img src="https://skillicons.dev/icons?i=githubactions" alt="DevOps">
-                        </div>
-                        <p class="skill-desc">Automating testing and deployment pipelines for robust software delivery.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Neemasree. Built with passion.</p>
-        </div>
-    </footer>
-    <script src="script.js"></script>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="shell navigation" aria-label="Main">
+      <a class="brand" href="index.html"><span aria-hidden="true">N</span> Neema Sree K</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="skills.html" aria-current="page">Skills</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="shell page-head"><h1>Skills</h1><p>The tools I use to build, test, and ship full-stack web applications.</p></header>
+    <section class="shell content-section"><div class="case-grid">
+      <article class="case"><h2>Frontend</h2><p>React, Vite, JavaScript, HTML, CSS, Tailwind CSS</p><a href="projects.html#featured">Explore featured projects</a></article>
+      <article class="case"><h2>Backend &amp; data</h2><p>Node.js, Express, REST APIs, Socket.IO, PostgreSQL, Redis, MongoDB</p><a href="projects.html#featured">See backend design decisions</a></article>
+      <article class="case"><h2>Testing &amp; delivery</h2><p>Jest, Playwright, Docker, GitHub Actions, Vercel</p><a href="https://github.com/Neemasree">Browse repositories</a></article>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer"><span>Neema Sree K</span><div><a href="https://github.com/Neemasree">GitHub</a><a href="contact.html">Contact</a></div></div></footer>
 </body>
 </html>
